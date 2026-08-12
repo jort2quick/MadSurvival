@@ -15,8 +15,12 @@ func _ready() -> void:
 		set_process_unhandled_input(false)
 		return
 
+func _is_fishing_active() -> bool:
+	var minigame := get_tree().get_first_node_in_group("fishing_minigame")
+	return minigame != null and minigame.is_active()
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not player.is_multiplayer_authority():
+	if not player.is_multiplayer_authority() or _is_fishing_active():
 		return
 	if event.is_action_pressed("interact"):
 		_do_interact()

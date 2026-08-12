@@ -8,6 +8,7 @@ const PLAYER_SCENE := preload("res://scenes/player/Player.tscn")
 const WORLD_PICKUP_SCENE := preload("res://scenes/world/WorldPickup.tscn")
 const RESOURCE_NODE_SCENE := preload("res://scenes/world/ResourceNode.tscn")
 const PLACED_STRUCTURE_SCENE := preload("res://scenes/world/structures/PlacedStructure.tscn")
+const FISHING_SPOT_SCENE := preload("res://scenes/world/FishingSpot.tscn")
 
 const MAX_PLACE_DISTANCE := 6.0
 
@@ -35,6 +36,10 @@ func _build_zone_props() -> void:
 	rng.seed = 99
 	for entry in IslandLayout.scatter_grass(rng):
 		_place_decoration(entry)
+	for pos in IslandLayout.FISHING_SPOTS:
+		var spot := FISHING_SPOT_SCENE.instantiate()
+		add_child(spot)
+		spot.position = pos
 
 func _place_resource_batch(entries: Array, node_type: String, item_id: String,
 		yield_per_hit: int, max_hits: int, respawn_time: float) -> void:

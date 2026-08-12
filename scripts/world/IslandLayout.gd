@@ -25,6 +25,15 @@ const GRASS_MODELS := [
 	"res://assets/kenney/survival_kit/Models/GLB format/grass.glb",
 ]
 
+## Coastline fishing spots (south-west arc, near the beach/water edge).
+const FISHING_SPOTS := [
+	Vector3(-62.1, 0.2, 10.9),
+	Vector3(-62.1, 0.2, -10.9),
+	Vector3(-54.6, 0.2, -31.5),
+	Vector3(-40.5, 0.2, -48.3),
+	Vector3(-21.6, 0.2, -59.2),
+]
+
 const ANIMALS := [
 	{"model": "animal-bunny", "friendly": true, "pos": Vector3(-14, 0, 10)},
 	{"model": "animal-bunny", "friendly": true, "pos": Vector3(-18, 0, 16)},
