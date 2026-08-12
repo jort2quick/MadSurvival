@@ -7,11 +7,10 @@ const INTERACT_RANGE := 3.0
 @onready var player: CharacterBody3D = get_parent()
 @onready var camera: Camera3D = player.get_node("CameraPivot/SpringArm3D/Camera3D")
 
-var crafting_ui: Control
-var inventory_ui: Control
 var building_system: Node
 
 func _ready() -> void:
+	building_system = player.get_node_or_null("BuildingSystem")
 	if not player.is_multiplayer_authority():
 		set_process_unhandled_input(false)
 		return
@@ -27,6 +26,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_drop_selected_item()
 	elif event.is_action_pressed("emote_wave"):
 		player.play_one_shot("emote-yes")
+	elif event.is_action_pressed("toggle_build") and building_system:
+		building_system.toggle_build_mode()
 
 func _raycast_look() -> Dictionary:
 	var from := camera.global_position

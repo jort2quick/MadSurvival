@@ -17,6 +17,7 @@ var _local_player: Node = null
 var _hotbar_slots: Array[Control] = []
 
 func _ready() -> void:
+	add_to_group("hud")
 	for child in hotbar.get_children():
 		_hotbar_slots.append(child)
 	InventorySystem.inventory_changed.connect(_refresh_hotbar)

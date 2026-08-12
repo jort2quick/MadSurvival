@@ -7,9 +7,13 @@ extends Node3D
 const PLAYER_SCENE := preload("res://scenes/player/Player.tscn")
 const WORLD_PICKUP_SCENE := preload("res://scenes/world/WorldPickup.tscn")
 const RESOURCE_NODE_SCENE := preload("res://scenes/world/ResourceNode.tscn")
+const PLACED_STRUCTURE_SCENE := preload("res://scenes/world/structures/PlacedStructure.tscn")
+
+const MAX_PLACE_DISTANCE := 6.0
 
 @onready var players_container: Node3D = $Players
 @onready var pickups_container: Node3D = $WorldPickups
+@onready var structures_container: Node3D = $PlacedStructures
 @onready var spawn_marker: Marker3D = $SpawnPoint
 
 func _ready() -> void:
@@ -89,3 +93,20 @@ func spawn_world_pickup(item_id: String, amount: int, pos: Vector3) -> void:
 	pickup.amount = amount
 	pickups_container.add_child(pickup, true)
 	pickup.global_position = pos
+
+## --- Building (server-only) --------------------------------------------------
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_place_structure(item_id: String, pos: Vector3, rot_y: float) -> void:
+	if not multiplayer.is_server():
+		return
+	var item := ItemDatabase.get_item(item_id)
+	if item.get("type", "") != "placeable":
+		return
+	if pos.length() > 200.0:
+		return  # sanity bound; not a precise anti-cheat check
+	var structure := PLACED_STRUCTURE_SCENE.instantiate()
+	structure.structure_id = item_id
+	structure.position = pos
+	structure.rotation.y = rot_y
+	structures_container.add_child(structure, true)

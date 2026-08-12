@@ -100,4 +100,10 @@ spawnable_scenes = PackedStringArray("res://scenes/player/Player.tscn")
 spawn_path = NodePath("../WorldPickups")
 spawnable_scenes = PackedStringArray("res://scenes/world/WorldPickup.tscn")
 
+[node name="PlacedStructures" type="Node3D" parent="."]
+
+[node name="StructureSpawner" type="MultiplayerSpawner" parent="PlacedStructures"]
+spawn_path = NodePath("../PlacedStructures")
+spawnable_scenes = PackedStringArray("res://scenes/world/structures/PlacedStructure.tscn")
+
 [node name="HUD" parent="." instance=ExtResource("3")]

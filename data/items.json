@@ -70,27 +70,31 @@
     "type": "placeable",
     "stack_size": 10,
     "color": "e08333",
-    "structure_scene": "res://scenes/world/structures/Campfire.tscn"
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/campfire-pit.glb",
+    "footprint": 1.2
   },
   "wall": {
     "name": "Wood Wall",
     "type": "placeable",
     "stack_size": 20,
     "color": "a97c50",
-    "structure_scene": "res://scenes/world/structures/Wall.tscn"
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/structure.glb",
+    "footprint": 2.0
   },
   "floor": {
     "name": "Wood Floor",
     "type": "placeable",
     "stack_size": 20,
     "color": "c9a06a",
-    "structure_scene": "res://scenes/world/structures/Floor.tscn"
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/floor.glb",
+    "footprint": 2.0
   },
   "fence": {
     "name": "Fence",
     "type": "placeable",
     "stack_size": 20,
     "color": "9c7a4d",
-    "structure_scene": "res://scenes/world/structures/Fence.tscn"
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/fence.glb",
+    "footprint": 2.0
   }
 }

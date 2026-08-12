@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/Inventory.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://assets/kenney/ui_pack/Tiles/Large tiles/Thick outline/tile_0002.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/kenney/ui_pack/Tiles/Large tiles/Thick outline/tile_0043.png" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CraftingUI.tscn" id="6"]
 [ext_resource type="Texture2D" path="res://assets/kenney/ui_pack/Tiles/Large tiles/Thick outline/tile_0001.png" id="5"]
 
 [node name="HUD" type="CanvasLayer"]
@@ -292,18 +293,9 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="CraftingPanel" type="Control" parent="Root"]
+[node name="CraftingPanel" parent="Root" instance=ExtResource("6")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -160.0
-offset_right = 170.0
-offset_bottom = 160.0
 
 [node name="BuildHint" type="Label" parent="Root"]
 unique_name_in_owner = true
