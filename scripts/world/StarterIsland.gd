@@ -9,6 +9,7 @@ const WORLD_PICKUP_SCENE := preload("res://scenes/world/WorldPickup.tscn")
 const RESOURCE_NODE_SCENE := preload("res://scenes/world/ResourceNode.tscn")
 const PLACED_STRUCTURE_SCENE := preload("res://scenes/world/structures/PlacedStructure.tscn")
 const FISHING_SPOT_SCENE := preload("res://scenes/world/FishingSpot.tscn")
+const ANIMAL_NPC_SCENE := preload("res://scenes/npc/AnimalNPC.tscn")
 
 const MAX_PLACE_DISTANCE := 6.0
 
@@ -40,6 +41,12 @@ func _build_zone_props() -> void:
 		var spot := FISHING_SPOT_SCENE.instantiate()
 		add_child(spot)
 		spot.position = pos
+	for entry in IslandLayout.ANIMALS:
+		var animal := ANIMAL_NPC_SCENE.instantiate()
+		animal.model_name = entry["model"]
+		animal.is_friendly = entry["friendly"]
+		add_child(animal)
+		animal.position = entry["pos"]
 
 func _place_resource_batch(entries: Array, node_type: String, item_id: String,
 		yield_per_hit: int, max_hits: int, respawn_time: float) -> void:
