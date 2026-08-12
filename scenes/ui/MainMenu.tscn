@@ -1,0 +1,133 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/kenney/ui_pack/Tiles/Large tiles/Thick outline/tile_0000.png" id="2"]
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.42, 0.68, 0.36, 1)
+
+[node name="Panel" type="NinePatchRect" parent="."]
+texture = ExtResource("2")
+patch_margin_left = 14
+patch_margin_top = 14
+patch_margin_right = 14
+patch_margin_bottom = 14
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -220.0
+offset_right = 190.0
+offset_bottom = 220.0
+
+[node name="Layout" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 356.0
+offset_bottom = 420.0
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "MadSurvival"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Layout/NameRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(90, 0)
+text = "Name"
+
+[node name="NameEdit" type="LineEdit" parent="Panel/Layout/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player"
+placeholder_text = "Your name"
+
+[node name="HSeparator" type="HSeparator" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="SingleButton" type="Button" parent="Panel/Layout"]
+layout_mode = 2
+text = "Single Player"
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="HostLabel" type="Label" parent="Panel/Layout"]
+layout_mode = 2
+text = "Host a game"
+
+[node name="PortRow" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Layout/PortRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(90, 0)
+text = "Port"
+
+[node name="PortEdit" type="LineEdit" parent="Panel/Layout/PortRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "8910"
+
+[node name="PVPCheck" type="CheckBox" parent="Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enable PVP"
+
+[node name="HostButton" type="Button" parent="Panel/Layout"]
+layout_mode = 2
+text = "Host Game"
+
+[node name="HSeparator3" type="HSeparator" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="JoinLabel" type="Label" parent="Panel/Layout"]
+layout_mode = 2
+text = "Join a game"
+
+[node name="IPRow" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Layout/IPRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(90, 0)
+text = "Host IP"
+
+[node name="IPEdit" type="LineEdit" parent="Panel/Layout/IPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "127.0.0.1"
+
+[node name="JoinButton" type="Button" parent="Panel/Layout"]
+layout_mode = 2
+text = "Join Game"
+
+[node name="StatusLabel" type="Label" parent="Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 2
+
+[connection signal="pressed" from="Panel/Layout/SingleButton" to="." method="_on_single_player_pressed"]
+[connection signal="pressed" from="Panel/Layout/HostButton" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Panel/Layout/JoinButton" to="." method="_on_join_pressed"]

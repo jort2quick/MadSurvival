@@ -1,0 +1,58 @@
+[
+  {
+    "id": "plank",
+    "result": "plank",
+    "result_amount": 2,
+    "cost": { "wood": 2 },
+    "unlocked": true
+  },
+  {
+    "id": "axe",
+    "result": "axe",
+    "result_amount": 1,
+    "cost": { "wood": 3, "stone": 1 },
+    "unlocked": true
+  },
+  {
+    "id": "pickaxe",
+    "result": "pickaxe",
+    "result_amount": 1,
+    "cost": { "wood": 3, "stone": 2 },
+    "unlocked": true
+  },
+  {
+    "id": "hammer",
+    "result": "hammer",
+    "result_amount": 1,
+    "cost": { "wood": 2, "stone": 1 },
+    "unlocked": true
+  },
+  {
+    "id": "campfire",
+    "result": "campfire",
+    "result_amount": 1,
+    "cost": { "wood": 5, "stone": 3 },
+    "unlocked": true
+  },
+  {
+    "id": "wall",
+    "result": "wall",
+    "result_amount": 1,
+    "cost": { "plank": 4 },
+    "unlocked": true
+  },
+  {
+    "id": "floor",
+    "result": "floor",
+    "result_amount": 1,
+    "cost": { "plank": 3 },
+    "unlocked": true
+  },
+  {
+    "id": "fence",
+    "result": "fence",
+    "result_amount": 1,
+    "cost": { "wood": 3 },
+    "unlocked": true
+  }
+]

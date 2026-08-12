@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="MadSurvival"
+run/main_scene="res://scenes/ui/MainMenu.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+InputSetup="*res://scripts/autoload/InputSetup.gd"
+ItemDatabase="*res://scripts/autoload/ItemDatabase.gd"
+GameState="*res://scripts/autoload/GameState.gd"
+InventorySystem="*res://scripts/autoload/InventorySystem.gd"
+NetworkManager="*res://scripts/autoload/NetworkManager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[physics]
+
+3d/default_gravity=9.8
+common/enable_pause_aware_picking=true
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_environment="res://scenes/world/default_environment.tres"

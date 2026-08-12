@@ -1,0 +1,96 @@
+{
+  "wood": {
+    "name": "Wood",
+    "type": "resource",
+    "stack_size": 99,
+    "color": "8a5a2b"
+  },
+  "stone": {
+    "name": "Stone",
+    "type": "resource",
+    "stack_size": 99,
+    "color": "8a8f96"
+  },
+  "plank": {
+    "name": "Plank",
+    "type": "resource",
+    "stack_size": 99,
+    "color": "c9a06a"
+  },
+  "fish": {
+    "name": "Fish",
+    "type": "food",
+    "stack_size": 20,
+    "color": "6fa8dc",
+    "restore_hunger": 25.0
+  },
+  "berry": {
+    "name": "Berry",
+    "type": "food",
+    "stack_size": 30,
+    "color": "c0392b",
+    "restore_hunger": 10.0
+  },
+  "meat": {
+    "name": "Meat",
+    "type": "food",
+    "stack_size": 20,
+    "color": "d98880",
+    "restore_hunger": 30.0
+  },
+  "axe": {
+    "name": "Axe",
+    "type": "tool",
+    "stack_size": 1,
+    "color": "b0b0b0",
+    "gather_type": "wood",
+    "gather_power": 2,
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/tool-axe.glb"
+  },
+  "pickaxe": {
+    "name": "Pickaxe",
+    "type": "tool",
+    "stack_size": 1,
+    "color": "9aa0a6",
+    "gather_type": "stone",
+    "gather_power": 2,
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/tool-pickaxe.glb"
+  },
+  "hammer": {
+    "name": "Hammer",
+    "type": "tool",
+    "stack_size": 1,
+    "color": "7d6a54",
+    "gather_type": "",
+    "gather_power": 1,
+    "model": "res://assets/kenney/survival_kit/Models/GLB format/tool-hammer.glb"
+  },
+  "campfire": {
+    "name": "Campfire",
+    "type": "placeable",
+    "stack_size": 10,
+    "color": "e08333",
+    "structure_scene": "res://scenes/world/structures/Campfire.tscn"
+  },
+  "wall": {
+    "name": "Wood Wall",
+    "type": "placeable",
+    "stack_size": 20,
+    "color": "a97c50",
+    "structure_scene": "res://scenes/world/structures/Wall.tscn"
+  },
+  "floor": {
+    "name": "Wood Floor",
+    "type": "placeable",
+    "stack_size": 20,
+    "color": "c9a06a",
+    "structure_scene": "res://scenes/world/structures/Floor.tscn"
+  },
+  "fence": {
+    "name": "Fence",
+    "type": "placeable",
+    "stack_size": 20,
+    "color": "9c7a4d",
+    "structure_scene": "res://scenes/world/structures/Fence.tscn"
+  }
+}
