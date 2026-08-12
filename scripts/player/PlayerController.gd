@@ -18,10 +18,10 @@ const CAM_PITCH_MAX := deg_to_rad(45.0)
 const MAX_HEALTH := 100.0
 const MAX_HUNGER := 100.0
 const MAX_STAMINA := 100.0
-const HUNGER_DRAIN_PER_SEC := 0.12
-const STAMINA_DRAIN_PER_SEC := 18.0
-const STAMINA_REGEN_PER_SEC := 12.0
-const STARVE_DAMAGE_PER_SEC := 1.5
+const HUNGER_DRAIN_PER_SEC := 0.12  # ~14 minutes from full before starving
+const STAMINA_DRAIN_PER_SEC := 14.0  # ~7s of sprint from a full bar
+const STAMINA_REGEN_PER_SEC := 16.0  # recovers a bit faster than it drains
+const STARVE_DAMAGE_PER_SEC := 1.0  # ~100s to die once starving -- a warning, not a gotcha
 
 const CHARACTER_VARIANTS := [
 	"res://assets/kenney/mini_characters/Models/GLB format/character-male-a.glb",
@@ -53,6 +53,16 @@ var _is_dead: bool = false
 @onready var model_anchor: Node3D = $ModelAnchor
 @onready var interaction: Node = $PlayerInteraction
 @onready var combat: Node = $PlayerCombat
+
+func _enter_tree() -> void:
+	# MultiplayerSpawner does NOT replicate authority changes made by the
+	# server after spawning -- every peer must independently derive it.
+	# Player nodes are named after their owning peer id (see
+	# StarterIsland.spawn_player), so each instance, on every machine
+	# (server, the owning client, and any bystanders), sets its own
+	# authority the same deterministic way. This must happen before
+	# _ready() so the MultiplayerSynchronizer child inherits it correctly.
+	set_multiplayer_authority(str(name).to_int())
 
 func _ready() -> void:
 	add_to_group("players")

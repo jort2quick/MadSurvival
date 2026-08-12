@@ -79,8 +79,10 @@ func spawn_player(peer_id: int) -> void:
 		return
 	var player := PLAYER_SCENE.instantiate()
 	player.name = str(peer_id)
+	# Authority is derived by each Player instance itself from its node
+	# name (see PlayerController._enter_tree) since MultiplayerSpawner
+	# does not replicate authority to remote peers on its own.
 	players_container.add_child(player, true)
-	player.set_multiplayer_authority(peer_id)
 	player.global_position = get_spawn_position(peer_id)
 
 func despawn_player(peer_id: int) -> void:

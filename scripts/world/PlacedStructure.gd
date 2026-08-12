@@ -22,7 +22,8 @@ func _refresh_visual() -> void:
 		if scene:
 			mesh_anchor.add_child(scene.instantiate())
 	var footprint: float = float(item.get("footprint", 1.5))
+	var height: float = float(item.get("collision_height", 1.6))
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(footprint, 1.6, footprint)
+	shape.size = Vector3(footprint, height, footprint)
 	collision.shape = shape
-	collision.position.y = 0.8
+	collision.position.y = height * 0.5
