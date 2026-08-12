@@ -20,6 +20,16 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	# If we get disconnected (dropped, kicked, or the host closed the game)
+	# while in-session, fall back to the main menu instead of leaving the
+	# player stuck in a dead world.
+	disconnected_from_server.connect(_return_to_menu)
+	kicked_from_server.connect(func(_reason): _return_to_menu())
+
+func _return_to_menu() -> void:
+	leave_game()
+	if get_tree().current_scene and get_tree().current_scene.scene_file_path != "res://scenes/ui/MainMenu.tscn":
+		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
 
 func host_game(port: int, player_name: String, pvp_enabled: bool) -> Error:
 	var peer := ENetMultiplayerPeer.new()

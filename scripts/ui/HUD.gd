@@ -12,6 +12,8 @@ const HOTBAR_SIZE := 5
 @onready var inventory_panel: Control = %InventoryPanel
 @onready var crafting_panel: Control = %CraftingPanel
 @onready var build_hint: Label = %BuildHint
+@onready var roster_list: VBoxContainer = %RosterList
+@onready var pvp_status_label: Label = %PVPStatus
 
 var _local_player: Node = null
 var _hotbar_slots: Array[Control] = []
@@ -28,6 +30,8 @@ func _ready() -> void:
 	_refresh_hotbar()
 	_refresh_hotbar_selection(InventorySystem.selected_hotbar_slot)
 	call_deferred("_find_local_player")
+	NetworkManager.player_roster_updated.connect(_refresh_roster)
+	_refresh_roster()
 
 func _find_local_player() -> void:
 	_local_player = get_tree().get_first_node_in_group("local_player")
@@ -79,6 +83,30 @@ func _toggle_panel(panel: Control) -> void:
 func _update_mouse_capture() -> void:
 	var any_open := inventory_panel.visible or crafting_panel.visible
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if any_open else Input.MOUSE_MODE_CAPTURED
+
+func _refresh_roster() -> void:
+	pvp_status_label.text = "PVP: ON" if GameState.pvp_enabled else "PVP: OFF"
+	for child in roster_list.get_children():
+		child.queue_free()
+	if not NetworkManager.is_multiplayer_active:
+		return
+	var am_host := multiplayer.is_server()
+	var my_id := multiplayer.get_unique_id()
+	for peer_id in GameState.connected_players.keys():
+		var info: Dictionary = GameState.connected_players[peer_id]
+		var row := HBoxContainer.new()
+		var label := Label.new()
+		var suffix := " (host)" if info.get("is_host", false) else ""
+		suffix += " (you)" if peer_id == my_id else ""
+		label.text = "%s%s" % [info.get("name", "Player"), suffix]
+		label.custom_minimum_size = Vector2(110, 0)
+		row.add_child(label)
+		if am_host and peer_id != my_id:
+			var kick_button := Button.new()
+			kick_button.text = "Kick"
+			kick_button.pressed.connect(func(): NetworkManager.kick_peer(peer_id))
+			row.add_child(kick_button)
+		roster_list.add_child(row)
 
 func show_build_hint(text: String) -> void:
 	build_hint.text = text
